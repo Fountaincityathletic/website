@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" class="side-women">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camps | Fountain City Athletic Women</title>
+<meta name="description" content="Fountain City Athletic camps, clinics and ID camps.">
+<meta property="og:site_name" content="Fountain City Athletic Women">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camps | Fountain City Athletic">
+<meta property="og:description" content="Fountain City Athletic camps, clinics and ID camps.">
+<meta property="og:url" content="https://fountaincityathletic.com/women/camps.html">
+<meta property="og:image" content="https://fountaincityathletic.com/women/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest-women.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest-women.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">Youth · ID Camps · Summer</div><h1 class="display">Camps &amp; Clinics</h1></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <p class="lede-dark">Train with Fountain City Athletic. Dates, locations and registration open here as each camp is announced.</p>
+  <div class="camps" id="campsOut"></div>
+  <div class="cta-strip"><div><h3>Hosting a team or group?</h3><p>Ask us about a private clinic for your school, club or community group.</p></div><a class="btn btn-navy arrow" href="contact.html?subject=Private%20clinic">Ask about a clinic</a></div>
+</div></section>
+<div id="site-footer"></div>
+<script>window.FCA_SIDE="women"</script>
+<script src="js/side.js"></script>
+<script src="data/club-women.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const C=(FCA_SITE.camps||[]),e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const st={open:"Registration Open",soon:"Coming Soon",full:"Full"};
+document.getElementById("campsOut").innerHTML=C.map(k=>`<article class="camp ${e(k.status)}"><div class="camp-top"><span class="age">${e(k.ages)}</span><span class="cstat">${st[k.status]||""}</span></div>
+<h3>${e(k.name)}</h3><p>${e(k.blurb)}</p><dl><div><dt>Date</dt><dd>${e(k.date||"TBA")}</dd></div><div><dt>Location</dt><dd>${e(k.location||"TBA")}</dd></div><div><dt>Cost</dt><dd>${e(k.price||"TBA")}</dd></div></dl>
+${k.status==="open"?`<a class="btn btn-gold arrow" href="${e(k.link||("contact.html?subject="+encodeURIComponent(k.name+" registration")))}" ${k.link?'target="_blank" rel="noopener"':""}>Register</a>`:`<a class="btn btn-navy arrow" href="contact.html?subject=${encodeURIComponent(k.name+" interest")}">Get notified</a>`}</article>`).join("")}</script>
+</body>
+</html>

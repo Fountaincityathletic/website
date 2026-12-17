@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" class="side-women">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Club History | Fountain City Athletic Women</title>
+<meta name="description" content="The story and history of Fountain City Athletic, from founding to today.">
+<meta property="og:site_name" content="Fountain City Athletic Women">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Club History | Fountain City Athletic">
+<meta property="og:description" content="The story and history of Fountain City Athletic, from founding to today.">
+<meta property="og:url" content="https://fountaincityathletic.com/women/history.html">
+<meta property="og:image" content="https://fountaincityathletic.com/women/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest-women.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest-women.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">Kansas City · Est. 2025</div><h1 class="display">Our History</h1></div>
+</div></section>
+<nav class="subnav"><div class="wrap"><a href="about.html" class="">About</a><a href="history.html" class="on">History</a><a href="front-office.html" class="">Front Office</a><a href="staff.html" class="">Coaching Staff</a><a href="foundation.html" class="">Foundation</a><a href="partners.html" class="">Partners</a><a href="founders.html" class="">Founders</a><a href="media.html" class="">Media</a><a href="contact.html" class="">Contact</a></div></nav>
+
+<section class="section"><div class="wrap split">
+  <div>
+    <p class="lede-dark">Fountain City Athletic began as a dream shared by two former club owners: a club that belongs to Kansas City. Fountain City Athletic Women is its newest chapter.</p>
+    <ol class="timeline" id="tlOut"></ol>
+  </div>
+  <aside class="fact-stack">
+    <div class="rec"><div class="rl">Founded</div><div class="rv">2025</div><div class="rw">Kansas City, Missouri</div></div>
+    <div class="rec"><div class="rl">All-Time Record</div><div class="rv" id="hRec">—</div><div class="rw"><a href="records.html">Records &amp; history →</a></div></div>
+    <div class="rec"><div class="rl">Inaugural Season</div><div class="rv">2027</div><div class="rw">WPSL2 · <a href="schedule.html">Schedule →</a></div></div>
+  </aside>
+</div></section>
+<div id="site-footer"></div>
+<script>window.FCA_SIDE="women"</script>
+<script src="js/side.js"></script>
+<script src="data/club-women.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const H=(FCA_SITE.history||[]);document.getElementById("tlOut").innerHTML=H.map(h=>`<li class="${h.big?"big":""}"><div class="tl-date">${e(h.date)}</div><div class="tl-card">${h.img?`<div class="tl-img" style="background-image:url('${e(h.img)}')"></div>`:""}<div class="tl-body"><h3>${e(h.title)}</h3><p>${e(h.text)}</p>${h.link?`<a class="link-more" href="${e(h.link)}">${e(h.linkText||"More")} →</a>`:""}</div></div></li>`).join("");
+const ms=FCAPages.played();let W=0,D=0,L=0;ms.forEach(m=>{const r=FCAPages.res(m);if(r==="W")W++;else if(r==="L")L++;else D++});document.getElementById("hRec").textContent=`${W}-${D}-${L}`}</script>
+</body>
+</html>

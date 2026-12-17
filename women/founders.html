@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" class="side-women">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Founders | Fountain City Athletic Women</title>
+<meta name="description" content="Become one of Fountain City Athletic's 100 founding members.">
+<meta property="og:site_name" content="Fountain City Athletic Women">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Founders | Fountain City Athletic">
+<meta property="og:description" content="Become one of Fountain City Athletic's 100 founding members.">
+<meta property="og:url" content="https://fountaincityathletic.com/women/founders.html">
+<meta property="og:image" content="https://fountaincityathletic.com/women/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest-women.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest-women.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">100 Founding Memberships</div><h1 class="display">Become a Founder</h1></div>
+</div></section>
+<nav class="subnav"><div class="wrap"><a href="about.html" class="">About</a><a href="history.html" class="">History</a><a href="front-office.html" class="">Front Office</a><a href="staff.html" class="">Coaching Staff</a><a href="foundation.html" class="">Foundation</a><a href="partners.html" class="">Partners</a><a href="founders.html" class="on">Founders</a><a href="media.html" class="">Media</a><a href="contact.html" class="">Contact</a></div></nav>
+
+<section class="section"><div class="wrap split">
+  <div class="prose">
+    <h2 class="h2">Be one of the first 100</h2>
+    <p>Fountain City Athletic is offering 100 founding memberships to the supporters who help launch the club. Founders get their name on the club forever, plus perks that last for years. Every membership goes straight back into the nonprofit club and its youth programs.</p>
+    <div class="fgrid">
+      <div class="rec"><div class="rl">Founder Spots</div><div class="rv">100</div><div class="rw">Total available</div></div>
+      <div class="rec"><div class="rl">Founding Membership</div><div class="rv">$500</div><div class="rw">One-time</div></div>
+      <div class="rec"><div class="rl">Founders Wall</div><div class="rv">Forever</div><div class="rw">Your name, permanently</div></div>
+    </div>
+    <h2 class="h2">Founder benefits</h2>
+    <ul class="ticks">
+      <li>5 years of season tickets</li><li>Lifetime 50% discount on tickets</li><li>Your name on the Founders Wall</li><li>Exclusive gold Founders badge</li></ul>
+    <h2 class="h2">FAQ</h2>
+    <details class="faq"><summary>How do I join?</summary><p>Use the Become a Founder button. Your founder number is assigned after purchase.</p></details>
+    <details class="faq"><summary>How many spots are left?</summary><p>See the counter on this page. Once all 100 are claimed, the Founders Wall closes for good.</p></details>
+    <details class="faq"><summary>Is this ownership in the club?</summary><p>No. Fountain City Athletic is run by a 501(c)(3) nonprofit, so it has no owners or shares to sell. A founding membership is a supporter membership with the benefits listed here.</p></details>
+    <details class="faq"><summary>Is this tax-deductible?</summary><p>Founding memberships come with benefits, so they aren't the same as a donation. To give with no benefits attached, <a href="foundation.html">donate to the Foundation</a>.</p></details>
+  </div>
+  <aside class="fact-stack">
+    <div class="price-card"><div class="rl">Founding Membership</div><div class="big">$500</div><div class="rw" id="fLeft">100 founder spots available</div>
+      <div class="meter"><i id="fBar"></i></div>
+      <a class="btn btn-gold arrow" id="foundersBtn" href="contact.html?subject=Founders">Become a Founder</a>
+      <p class="venmo" id="fVenmo" hidden></p></div>
+    <div class="side-card"><h4>Founders Wall</h4><ul class="wall" id="fWall"></ul></div>
+  </aside>
+</div></section>
+<div id="site-footer"></div>
+<script>window.FCA_SIDE="women"</script>
+<script src="js/side.js"></script>
+<script src="data/club-women.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const F=(FCA_SITE.founders||{}),L=FCA_SITE.links||{},tot=F.total||100,m=(F.members||[]).length,left=Math.max(0,tot-m);
+const e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("fLeft").textContent=`${left} of ${tot} founder spots available`;document.getElementById("fBar").style.width=Math.max(1,m/tot*100)+"%";
+document.getElementById("fWall").innerHTML=(F.members||[]).map((o,i)=>`<li><b>${e(o.name)}</b><span>Founder #${i+1}</span></li>`).join("")||'<li class="fine">Be the first.</li>';
+const b=document.getElementById("foundersBtn");if(L.foundersPay){b.href=L.foundersPay;b.target="_blank";b.rel="noopener"}
+if(L.venmo){const v=document.getElementById("fVenmo");v.hidden=false;v.textContent=`Or pay $${F.price||500} on Venmo: ${L.venmo}. Include your full name in the note.`}}</script>
+</body>
+</html>

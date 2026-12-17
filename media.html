@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Media Credentials | Fountain City Athletic</title>
+<meta name="description" content="Request media credentials for Fountain City Athletic matches.">
+<meta property="og:site_name" content="Fountain City Athletic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Media Credentials | Fountain City Athletic">
+<meta property="og:description" content="Request media credentials for Fountain City Athletic matches.">
+<meta property="og:url" content="https://fountaincityathletic.com/media.html">
+<meta property="og:image" content="https://fountaincityathletic.com/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">Press · Photo · Video · Creators</div><h1 class="display">Media Credentials</h1></div>
+</div></section>
+<nav class="subnav"><div class="wrap"><a href="about.html" class="">About</a><a href="history.html" class="">History</a><a href="front-office.html" class="">Front Office</a><a href="staff.html" class="">Coaching Staff</a><a href="foundation.html" class="">Foundation</a><a href="partners.html" class="">Partners</a><a href="founders.html" class="">Founders</a><a href="media.html" class="on">Media</a><a href="contact.html" class="">Contact</a></div></nav>
+
+<section class="section"><div class="wrap split">
+  <form class="form" id="mediaForm" novalidate>
+    <h2 class="h2">Credential Request</h2>
+    <div class="form-row"><label>Full name*<input id="m-name" required autocomplete="name"></label><label>Outlet / organization*<input id="m-outlet" required></label></div>
+    <div class="form-row"><label>Email*<input id="m-email" type="email" required autocomplete="email"></label><label>Phone<input id="m-phone" type="tel" autocomplete="tel"></label></div>
+    <div class="form-row"><label>Role*<select id="m-role" required><option value="">Choose…</option><option>Writer / reporter</option><option>Photographer</option><option>Videographer</option><option>Broadcaster / podcast</option><option>Content creator</option></select></label>
+      <label>Match or event*<input id="m-match" required placeholder="Opponent and date, or full season"></label></div>
+    <label>Portfolio or recent work<input id="m-links" type="url" placeholder="Website, Instagram, YouTube…"></label>
+    <label>What will you cover?<textarea id="m-msg" rows="4"></textarea></label>
+    <button class="btn btn-navy arrow" type="submit">Request credentials</button>
+    <p class="fine">This opens your email app with your request ready to send. Please request at least 48 hours before kickoff.</p>
+  </form>
+  <aside class="fact-stack">
+    <div class="side-card"><h4>Credential policy</h4><ul class="ticks"><li>Requests are reviewed for every match</li><li>Approved credentials are picked up at the gate with photo ID</li><li>Photo and video must stay outside the field of play</li><li>Share your work with us, and tag @fountaincityathletic</li></ul></div>
+    <div class="side-card"><h4>Brand use</h4><p>Using the crest or club name in your coverage? See our <a href="brand.html">brand guidelines</a>.</p></div>
+  </aside>
+</div></section>
+<div id="site-footer"></div>
+<script src="js/side.js"></script>
+<script src="data/club.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const f=document.getElementById("mediaForm"),v=id=>document.getElementById(id).value.trim();
+f.addEventListener("submit",e=>{e.preventDefault();let bad=null;["m-name","m-outlet","m-email","m-role","m-match"].forEach(id=>{const el=document.getElementById(id);const ok=el.value&&el.checkValidity();el.classList.toggle("bad",!ok);if(!ok&&!bad)bad=el});
+if(bad){bad.focus();return}
+const body=["MEDIA CREDENTIAL REQUEST","","Name: "+v("m-name"),"Outlet: "+v("m-outlet"),"Email: "+v("m-email"),"Phone: "+v("m-phone"),"Role: "+v("m-role"),"Match/event: "+v("m-match"),"Portfolio: "+v("m-links"),"","Coverage plan:",v("m-msg")].join("\n");
+location.href="mailto:info@fountaincityathletic.com?subject="+encodeURIComponent("Media credential request - "+v("m-outlet"))+"&body="+encodeURIComponent(body)})}</script>
+</body>
+</html>

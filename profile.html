@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Profile | Fountain City Athletic</title>
+<meta name="description" content="Your Fountain City Athletic Fan Rewards profile.">
+<meta property="og:site_name" content="Fountain City Athletic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="My Profile | Fountain City Athletic">
+<meta property="og:description" content="Your Fountain City Athletic Fan Rewards profile.">
+<meta property="og:url" content="https://fountaincityathletic.com/profile.html">
+<meta property="og:image" content="https://fountaincityathletic.com/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest.png" alt=""><div class="wrap">
+  <div><div class="eyebrow" id="pfEy">Fan Rewards</div><h1 class="display">My <em>Profile</em></h1></div>
+</div></section>
+
+<section class="section pf-sec"><div class="wrap" id="pfOut"></div></section>
+<div id="site-footer"></div>
+<script src="js/side.js"></script>
+<script src="data/club.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{if(!((FCA_SITE.loyalty||{}).live)){location.replace(document.querySelector("base")?"women/rewards.html":"rewards.html")}
+const S=FCA_SITE,R=S.loyalty||{},L=S.links||{},D=window.FCA||{},A=FCAAuth,out=document.getElementById("pfOut"),
+e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])),
+fmt=d=>d?new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"}):"",
+SITE="https://fountaincityathletic.com";
+const nets=[["Instagram",L.instagram||"https://www.instagram.com/fountaincityathletic/"],["TikTok",L.tiktok||"https://www.tiktok.com/@fountaincityathletic"],["YouTube",L.youtube||"https://www.youtube.com/@FountainCityAthletic-kc"]];
+let armed=null;
+function signin(){document.getElementById("pfEy").textContent="Fan Rewards";out.innerHTML=`<div class="pf-signin"><form class="form" id="pfForm" novalidate><h2 class="rw-h">Sign in</h2><p class="pf-sub">Members and players sign in with their email.</p>
+<label>Email<input id="pf-email" type="email" required autocomplete="email"></label><label>Name (new members)<input id="pf-name" autocomplete="name"></label>
+<button class="btn btn-gold arrow" type="submit">Continue</button><p class="pf-sub">New here? <a href="rewards.html">See how Fan Rewards works</a></p></form></div>`;
+document.getElementById("pfForm").addEventListener("submit",ev=>{ev.preventDefault();const em=document.getElementById("pf-email");if(!em.value||!em.checkValidity()){em.classList.add("bad");em.focus();return}A.signIn({email:em.value,name:document.getElementById("pf-name").value});render()})}
+const money=n=>"$"+Number(n||0).toLocaleString("en-US",{minimumFractionDigits:0,maximumFractionDigits:0});
+const money2=n=>"$"+Number(n||0).toFixed(2);
+const mon=m=>new Date(m+"-15T12:00:00").toLocaleDateString("en-US",{month:"short"});
+function chart(rows){if(!rows.length)return `<p class="pf-sub">Your monthly numbers show up here after your code's first sale.</p>`;
+const W=640,H=230,pl=48,pr=8,pt=14,pb=30,max=Math.max(...rows.map(r=>r.profit),1),mag=Math.pow(10,Math.floor(Math.log10(max))),
+step=[1,2,2.5,5,10].map(k=>k*mag).find(k=>max/k<=4),top=Math.ceil(max/step)*step,ih=H-pt-pb,iw=W-pl-pr,bw=iw/rows.length,w=Math.min(46,bw*.56),y=v=>pt+ih-(v/top)*ih;
+let g="";for(let v=0;v<=top+1e-9;v+=step)g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" class="${v?"gl":"base"}"/><text x="${pl-8}" y="${y(v)+4}" class="ax" text-anchor="end">${money(v)}</text>`;
+const bars=rows.map((r,i)=>{const cx=pl+bw*i+bw/2,yy=y(r.profit),h=pt+ih-yy,rr=Math.min(4,h);
+return `<g class="cb" data-i="${i}"><rect class="hit" x="${pl+bw*i}" y="${pt}" width="${bw}" height="${ih}"/><path class="bar" d="M${cx-w/2},${pt+ih}V${yy+rr}q0,-${rr} ${rr},-${rr}H${cx+w/2-rr}q${rr},0 ${rr},${rr}V${pt+ih}Z"/><text x="${cx}" y="${H-10}" class="ax" text-anchor="middle">${mon(r.m)}</text></g>`}).join("");
+return `<div class="pf-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Gross profit from your code by month">${g}${bars}</svg><div class="pf-tip" hidden></div></div>
+<details class="pf-table"><summary>View as table</summary><table><thead><tr><th>Month</th><th>Code uses</th><th>Sales</th><th>Gross profit</th><th>Your rate</th><th>Your cut</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${mon(r.m)} ${r.m.slice(0,4)}</td><td>${r.uses}</td><td>${money(r.sales)}</td><td>${money(r.profit)}</td><td>${Math.round(r.rate*100)}%</td><td>${money2(r.earned)}</td></tr>`).join("")}</tbody></table></details>`}
+function dash(u){const a=u.affiliate,p=(D.players||{})[a.playerId]||{},code=e(a.code),PG=R.program||{},t=FCARules.totals(a.monthly||[]),rows=t.rows,pc=x=>Math.round((x||0)*100)+"%";
+let tierHTML=`<div class="pf-tier"><div class="pf-tier-now"><span>Your rate</span><b>${pc(t.tier.rate)}</b><small>of profit</small></div>`;
+if(t.next){const pu=Math.min(1,t.uses/t.next.uses),pe=Math.min(1,t.earned/t.next.earned);
+tierHTML+=`<div class="pf-tier-next"><p>Reach <b>${pc(t.next.rate)}</b> at ${t.next.uses} code uses <em>or</em> $${t.next.earned} earned, whichever comes first.</p>
+<div class="pf-bar"><label>Code uses <i>${t.uses} / ${t.next.uses}</i></label><div><span style="width:${pu*100}%"></span></div></div>
+<div class="pf-bar"><label>Earned <i>${money2(t.earned)} / $${t.next.earned}</i></label><div><span style="width:${pe*100}%"></span></div></div></div>`}
+else tierHTML+=`<div class="pf-tier-next"><p>You're at the top rate.</p></div>`;
+tierHTML+=`</div>`;
+const tix=`${SITE}/schedule.html?ref=${code}`,shop=`${SITE}/shop.html?ref=${code}`;
+return `<section class="pf-card pf-aff"><div class="pf-aff-top">${p.photo?`<div class="pf-aff-ph" style="background-image:url('${e(p.photo)}');background-position:${e(p.photoPos||"50% 20%")}"></div>`:""}
+<div><div class="eyebrow">Player dashboard</div><h2 class="rw-h">${e(p.name||u.name)}</h2><p class="pf-sub">Fans get ${pc(PG.codeDiscountPct)} off with your code. You get ${pc(PG.playerShopPct)} off shop items on your own orders. Codes don't work on Founder spots or your own orders.</p></div></div>
+<div class="pf-code"><span>Your code</span><b>${code}</b><button type="button" class="btn btn-navy" data-copy="${code}">Copy</button></div>
+<div class="pf-links"><label>Ticket link<div><input readonly value="${tix}"><button type="button" class="btn btn-navy" data-copy="${tix}">Copy</button></div></label>
+<label>Shop link<div><input readonly value="${shop}"><button type="button" class="btn btn-navy" data-copy="${shop}">Copy</button></div></label></div>
+${tierHTML}<div class="pf-tiles"><div><b>${t.uses}</b><span>Code uses</span></div><div><b>${money(t.sales)}</b><span>Sales</span></div><div><b>${money(t.profit)}</b><span>Gross profit</span></div><div><b>${money2(t.earned)}</b><span>Your cut</span></div></div></section>
+<section class="pf-card"><h3 class="pf-h">Gross profit by month</h3>${chart(rows)}</section>`}
+function render(){const u=A.user();if(!u)return signin();
+document.getElementById("pfEy").textContent=u.affiliate?"Player · Fan Rewards":"Fan Rewards";
+const usd=(u.points/(R.perDollar||20)).toFixed(2);
+if(u.affiliate){out.innerHTML=`<div class="pf-head pf-card pf-head-p"><div class="pf-av">${e((u.name||"?")[0])}</div><div class="pf-id"><h2>${e(u.name)}</h2><p>${e(u.email)}</p></div><button type="button" class="btn pf-out" id="pfOutBtn">Log out</button></div>${dash(u)}`;wire();return}
+out.innerHTML=`<div class="pf-head pf-card"><div class="pf-av">${e((u.name||"?")[0])}</div><div class="pf-id"><h2>${e(u.name)}</h2><p>${e(u.email)} · Member since ${fmt(u.joined)}</p></div>
+<div class="pf-bal"><div class="rw-pts big">${u.points.toLocaleString()}<small>points</small></div><p>Worth $${usd} off</p></div><button type="button" class="btn pf-out" id="pfOutBtn">Log out</button></div>
+<div class="pf-grid"><section class="pf-card"><h3 class="pf-h">Redeem</h3><div class="pf-redeem">${(R.redeem||[]).map((x,i)=>{const ok=u.points>=x.pts;return `<button type="button" class="pf-r ${ok?"":"off"}" data-r="${i}" ${ok?"":"disabled"}><b>${x.pts}</b><span>${e(x.what)}</span><em>${ok?(armed===i?"Tap again to confirm":"Redeem"):(x.pts-u.points)+" more pts"}</em></button>`}).join("")}</div></section>
+<div class="pf-side"><section class="pf-card"><h3 class="pf-h">Birthday</h3>${u.bday?`<p class="pf-bd"><b>${fmt(u.bday)}</b>+100 points every year on your birthday.</p>`:`<p class="pf-sub">Add it once to get +100 points every year.</p><div class="pf-inline"><input type="date" id="pfBday"><button type="button" class="btn btn-navy" id="pfBdaySave">Save</button></div>`}</section>
+<section class="pf-card"><h3 class="pf-h">Follow us · +10 each</h3><div class="pf-follow">${nets.map(([n,h])=>u.follows[n]?`<span class="pf-f done">✓ ${n}</span>`:`<a class="pf-f" href="${e(h)}" target="_blank" rel="noopener" data-net="${n}">${n} +10</a>`).join("")}</div></section></div></div>
+<section class="pf-card"><h3 class="pf-h">Activity</h3><ul class="pf-hist">${u.history.map(h=>`<li><span>${fmt(h.d)}</span><span>${e(h.what)}${h.code?` · <b class="pf-c">${e(h.code)}</b>`:""}</span><b class="${h.pts<0?"neg":""}">${h.pts>0?"+":""}${h.pts||""}</b></li>`).join("")}</ul></section>`;
+wire();
+out.querySelectorAll("[data-net]").forEach(a=>a.addEventListener("click",()=>{A.follow(a.dataset.net);setTimeout(render,50)}));
+function wire(){document.getElementById("pfOutBtn").onclick=()=>{A.signOut();render()};
+out.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>{try{navigator.clipboard.writeText(b.dataset.copy)}catch(x){}b.textContent="Copied";setTimeout(()=>b.textContent="Copy",1400)});
+const ch=out.querySelector(".pf-chart");if(ch){const tip=ch.querySelector(".pf-tip"),rows=FCARules.payouts((A.user().affiliate||{}).monthly||[]);ch.querySelectorAll(".cb").forEach(g=>{g.addEventListener("mouseenter",()=>{const r=rows[+g.dataset.i],bb=g.querySelector(".bar").getBoundingClientRect(),cb=ch.getBoundingClientRect();tip.innerHTML=`<b>${mon(r.m)} ${r.m.slice(0,4)}</b><span>Gross profit <i>${money(r.profit)}</i></span><span>Sales <i>${money(r.sales)}</i></span><span>Code uses <i>${r.uses}</i></span><span>Your cut <i>${money2(r.earned)}</i></span>`;tip.hidden=false;tip.style.left=Math.min(cb.width-170,Math.max(0,bb.left-cb.left+bb.width/2-85))+"px";tip.style.top=Math.max(0,bb.top-cb.top-tip.offsetHeight-8)+"px";g.classList.add("on")});g.addEventListener("mouseleave",()=>{tip.hidden=true;g.classList.remove("on")})})}}
+const bs=document.getElementById("pfBdaySave");bs&&(bs.onclick=()=>{const v=document.getElementById("pfBday").value;if(v){A.update({bday:v});render()}});
+out.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const i=+b.dataset.r;if(armed!==i){armed=i;render();return}armed=null;A.redeem(R.redeem[i]);render()})}
+render()}</script>
+</body>
+</html>

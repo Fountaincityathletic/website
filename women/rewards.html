@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" class="side-women">
+<head>
+<base href="../">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan Rewards | Fountain City Athletic Women</title>
+<meta name="description" content="Earn points with Fountain City Athletic and redeem them for tickets, gear and gift cards.">
+<meta property="og:site_name" content="Fountain City Athletic Women">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fan Rewards | Fountain City Athletic">
+<meta property="og:description" content="Earn points with Fountain City Athletic and redeem them for tickets, gear and gift cards.">
+<meta property="og:url" content="https://fountaincityathletic.com/women/rewards.html">
+<meta property="og:image" content="https://fountaincityathletic.com/women/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest-women.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest-women.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">Earn · Redeem · Repeat</div><h1 class="display">Fan <em>Rewards</em></h1></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+  <p class="lede-dark">Support the club, stack points, cash them in for tickets and gear. Every 20 points is worth $1, and you can use up to $10 in points per order.</p>
+  <div class="rw-cols">
+    <div><h2 class="rw-h">Earn</h2><div class="rw-earn" id="rwEarn"></div></div>
+    <div><h2 class="rw-h">Redeem</h2><div class="rw-redeem" id="rwRedeem"></div></div>
+  </div>
+</div></section>
+<section class="section rw-join-wrap"><div class="wrap rw-join">
+  <div><div class="eyebrow">Join free</div><h2 class="display">Start earning.</h2><p>Already a member? Use the same email to sign back in.</p></div>
+  <form class="form" id="rwForm" novalidate>
+    <div class="form-row"><label>Name<input id="rw-name" required autocomplete="name"></label><label>Email<input id="rw-email" type="email" required autocomplete="email"></label></div>
+    <label>Birthday<input id="rw-bday" type="date"></label>
+    <button class="btn btn-gold arrow" type="submit">Join Fan Rewards</button>
+    <p class="fine">By joining you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>. 13+ only.</p>
+  </form>
+</div></section>
+<div id="site-footer"></div>
+<script>window.FCA_SIDE="women"</script>
+<script src="js/side.js"></script>
+<script src="data/club-women.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const R=FCA_SITE.loyalty||{},e=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+document.getElementById("rwEarn").innerHTML=(R.earn||[]).map(x=>`<div class="rw-row"><div class="rw-pts">${e(x.pts)}<small>${e(x.unit)}</small></div><div class="rw-what">${e(x.what)}</div></div>`).join("");
+document.getElementById("rwRedeem").innerHTML=(R.redeem||[]).map(x=>`<div class="rw-tkt"><div class="rw-pts">${e(x.pts)}<small>pts</small></div><div class="rw-what">${e(x.what)}</div></div>`).join("");
+const f=document.getElementById("rwForm"),v=id=>document.getElementById(id).value.trim(),u=R.live&&FCAAuth.user();
+if(!R.live){document.querySelector(".rw-join").innerHTML=`<div><div class="eyebrow">Launching soon</div><h2 class="display">Coming soon.</h2><p>Fan Rewards accounts open soon. Follow us on Instagram to know first.</p><p><a class="btn btn-gold arrow" href="https://www.instagram.com/fountaincityathletic/" target="_blank" rel="noopener">Follow @fountaincityathletic</a></p></div>`;document.querySelector(".rw-join").style.gridTemplateColumns="1fr"}else
+if(u){f.outerHTML=`<div class="rw-in"><div class="rw-pts big">${u.points.toLocaleString()}<small>points</small></div><p>You're in, ${e(u.name)}.</p><a class="btn btn-gold arrow" href="profile.html">My profile</a></div>`}
+else f.addEventListener("submit",ev=>{ev.preventDefault();let bad=null;["rw-name","rw-email"].forEach(id=>{const el=document.getElementById(id);const ok=el.value&&el.checkValidity();el.classList.toggle("bad",!ok);if(!ok&&!bad)bad=el});if(bad){bad.focus();return}
+FCAAuth.signIn({name:v("rw-name"),email:v("rw-email"),bday:v("rw-bday")});location.href="profile.html"})}</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Team Trials | Fountain City Athletic</title>
+<meta name="description" content="Request information about Fountain City Athletic first-team trials.">
+<meta property="og:site_name" content="Fountain City Athletic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="First Team Trials | Fountain City Athletic">
+<meta property="og:description" content="Request information about Fountain City Athletic first-team trials.">
+<meta property="og:url" content="https://fountaincityathletic.com/trials.html">
+<meta property="og:image" content="https://fountaincityathletic.com/img/og/og-trials.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+
+<section class="shop-hero" style="background-image:linear-gradient(90deg,rgba(22,47,62,.96) 0%,rgba(22,47,62,.8) 50%,rgba(22,47,62,.35) 100%),url('img/team-huddle.jpg')"><div class="wrap">
+  <div class="eyebrow">First Team · APSL Midwest</div>
+  <h1 class="display">Earn Your<br><em>Shirt.</em></h1>
+  <p>Think you can play for Fountain City Athletic? Request trial information for the 2027 APSL season.</p>
+</div></section>
+<section class="section tryout-sec"><div class="wrap"><div id="tryoutOut"></div></div></section>
+<section class="section"><div class="wrap split">
+  <form class="form" id="trialForm" novalidate>
+    <h2 class="h2">Trial Info Request</h2>
+    <div class="form-row"><label>Full name*<input id="t-name" required autocomplete="name"></label><label>Date of birth*<input id="t-dob" type="date" required></label></div>
+    <div class="form-row"><label>Email*<input id="t-email" type="email" required autocomplete="email"></label><label>Phone<input id="t-phone" type="tel" autocomplete="tel"></label></div>
+    <div class="form-row"><label>Primary position*<select id="t-pos" required><option value="">Choose…</option><option>Goalkeeper</option><option>Centerback</option><option>Fullback</option><option>Holding mid</option><option>Attacking mid</option><option>Winger</option><option>Striker</option></select></label>
+      <label>Hometown<input id="t-home"></label></div>
+    <label>Current / most recent team or college<input id="t-club"></label>
+    <label>Highlight video link<input id="t-video" type="url" placeholder="YouTube, Hudl, Google Drive…"></label>
+    <label>Anything else we should know?<textarea id="t-msg" rows="4"></textarea></label>
+    <button class="btn btn-navy arrow" type="submit">Request trial info</button>
+    <p class="fine" id="t-note">This opens your email app with your details ready to send to our coaching staff.</p>
+  </form>
+  <aside class="fact-stack">
+    <div class="side-card"><h4>What to expect</h4><ul class="ticks"><li>Trial dates and location sent by email</li><li>Open to players 18+ for the First Team</li><li>Bring boots, shin guards and both kit colors</li></ul></div>
+    <div class="side-card"><h4>Younger player?</h4><p>Players under 19 should check our <a href="youth.html#u19">U19 ID camp</a> and <a href="youth.html">youth pathway</a>.</p></div>
+    <div class="side-card"><h4>The level</h4><p>Fountain City finished 2nd in the 2026 UPSL Midwest South and reached the conference semifinal. <a href="standings.html">Standings →</a></p></div>
+  </aside>
+</div></section>
+<div id="site-footer"></div>
+<script src="js/side.js"></script>
+<script src="data/club.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const T=(FCA_SITE.links||{}).tryout,o=document.getElementById("tryoutOut"),e=x=>String(x??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+if(T&&o)o.innerHTML=`<article class="camp open tryout-card"><div class="camp-top"><span class="age">2027 First Team</span><span class="cstat">Registration Open</span></div><h3>${e(T.name)}</h3><p>Show the staff what you've got and earn a spot on the 2027 APSL roster. Open to players 18 and older.</p><dl><div><dt>Date</dt><dd>${e(T.date)}</dd></div><div><dt>Location</dt><dd>${e(T.location)}</dd></div><div><dt>Cost</dt><dd>${e(T.price)}</dd></div></dl><a class="btn btn-gold arrow" href="${e(T.link||"contact.html?subject=Tryout%20registration")}" ${T.link?'target="_blank" rel="noopener"':""}>Register</a></article>`;
+else if(o)o.closest("section").remove()}
+{const f=document.getElementById("trialForm"),v=id=>document.getElementById(id).value.trim();
+f.addEventListener("submit",e=>{e.preventDefault();let bad=null;["t-name","t-dob","t-email","t-pos"].forEach(id=>{const el=document.getElementById(id);const ok=el.value&&el.checkValidity();el.classList.toggle("bad",!ok);if(!ok&&!bad)bad=el});
+if(bad){bad.focus();return}
+const body=["TRIAL INFO REQUEST","","Name: "+v("t-name"),"Date of birth: "+v("t-dob"),"Email: "+v("t-email"),"Phone: "+v("t-phone"),"Position: "+v("t-pos"),"Hometown: "+v("t-home"),"Team/College: "+v("t-club"),"Highlights: "+v("t-video"),"","Notes:",v("t-msg")].join("\n");
+location.href="mailto:info@fountaincityathletic.com?subject="+encodeURIComponent("Trial info request - "+v("t-name")+" ("+v("t-pos")+")")+"&body="+encodeURIComponent(body)})}</script>
+</body>
+</html>

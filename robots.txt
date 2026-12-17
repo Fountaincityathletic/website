@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /profile.html
+Sitemap: https://fountaincityathletic.com/sitemap.xml

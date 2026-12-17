@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Us | Fountain City Athletic</title>
+<meta name="description" content="Contact Fountain City Athletic.">
+<meta property="og:site_name" content="Fountain City Athletic">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Contact Us | Fountain City Athletic">
+<meta property="og:description" content="Contact Fountain City Athletic.">
+<meta property="og:url" content="https://fountaincityathletic.com/contact.html">
+<meta property="og:image" content="https://fountaincityathletic.com/img/og/og-default.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#23475D">
+<link rel="icon" href="img/crest.png">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<div id="site-top"></div>
+<section class="page-hero"><img class="crest-bg" src="img/crest.png" alt=""><div class="wrap">
+  <div><div class="eyebrow">We'll get back to you shortly</div><h1 class="display">Contact Us</h1></div>
+</div></section>
+<nav class="subnav"><div class="wrap"><a href="about.html" class="">About</a><a href="history.html" class="">History</a><a href="front-office.html" class="">Front Office</a><a href="staff.html" class="">Coaching Staff</a><a href="foundation.html" class="">Foundation</a><a href="partners.html" class="">Partners</a><a href="founders.html" class="">Founders</a><a href="media.html" class="">Media</a><a href="contact.html" class="on">Contact</a></div></nav>
+
+<section class="section"><div class="wrap split">
+  <form class="form" id="contactForm" novalidate>
+    <label>Topic<select id="cf-topic"><option>General</option><option>Volunteer</option><option>Partnerships</option><option>Tickets</option><option>Youth programs</option><option>Founders</option><option>Media</option></select></label>
+    <label>First name<input id="cf-name" autocomplete="given-name"></label>
+    <label>Email*<input id="cf-email" type="email" required autocomplete="email"></label>
+    <label>Subject<input id="cf-subject"></label>
+    <label>Message<textarea id="cf-msg" rows="6"></textarea></label>
+    <button class="btn btn-navy arrow" type="submit">Send message</button>
+    <p class="fine" id="cf-note">This opens your email app with your message ready to send. A member of the FCA staff will respond as soon as possible.</p>
+  </form>
+  <aside class="fact-stack">
+    <div class="side-card"><h4>Email</h4><p><a href="mailto:info@fountaincityathletic.com">info@fountaincityathletic.com</a></p></div>
+    <div class="side-card"><h4>Follow</h4><ul class="more-news"><li><a href="https://www.instagram.com/fountaincityathletic/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@FountainCityAthletic-kc" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@fountaincityathletic" target="_blank" rel="noopener">TikTok</a></li></ul></div>
+    <div class="side-card"><h4>Quick links</h4><ul class="more-news"><li><a href="partners.html">Partnerships</a></li><li><a href="founders.html">Founders</a></li><li><a href="contact.html?topic=Volunteer&amp;subject=Matchday%20volunteer">Volunteer on matchdays</a></li><li><a href="youth.html">Youth tryouts</a></li><li><a href="brand.html">Brand use requests</a></li></ul></div>
+  </aside>
+</div></section>
+<div id="site-footer"></div>
+<script src="js/side.js"></script>
+<script src="data/club.js"></script>
+<script src="data/content.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/rules.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/pages.js"></script>
+<script>{const q=new URLSearchParams(location.search);if(q.get("subject"))document.getElementById("cf-subject").value=q.get("subject");
+const tp=document.getElementById("cf-topic"),want=q.get("topic")||(/partner/i.test(q.get("subject")||"")?"Partnerships":/founder/i.test(q.get("subject")||"")?"Founders":/youth|academy|camp|clinic|u19/i.test(q.get("subject")||"")?"Youth programs":/volunteer/i.test(q.get("subject")||"")?"Volunteer":"");if(want)[...tp.options].forEach(o=>{if(o.text===want)tp.value=want});
+document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const em=document.getElementById("cf-email");if(!em.value||!em.checkValidity()){em.focus();em.classList.add("bad");return}
+const body=`From: ${document.getElementById("cf-name").value} <${em.value}>\n\n${document.getElementById("cf-msg").value}`;
+location.href=`mailto:info@fountaincityathletic.com?subject=${encodeURIComponent("["+tp.value+"] "+(document.getElementById("cf-subject").value||"Website message"))}&body=${encodeURIComponent(body)}`;})}</script>
+</body>
+</html>
